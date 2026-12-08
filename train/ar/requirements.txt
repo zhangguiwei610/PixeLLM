@@ -1,0 +1,14 @@
+# training of PixeLLM-AR (megatron-swift stack, Python 3.12, CUDA 13)
+torch==2.13.0
+transformers==5.12.1
+ms-swift==4.4.2
+megatron-core==0.18.2
+mcore-bridge==1.6.1
+transformer-engine[pytorch]==2.16.1
+fla-core==0.5.1
+flash-linear-attention==0.5.1
+qwen_vl_utils>=0.0.14
+safetensors>=0.4
+numpy>=2.0
+pillow>=10.0
+pyarrow>=14    # only for prepare_imagenet.py --hf_parquet

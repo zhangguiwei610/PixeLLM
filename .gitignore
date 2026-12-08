@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+runs/
+demo/
+weights/PixeLLM-AR/
+weights/PixeLLM-JiT-H/
+weights/PixeLLM-T2I-AR/
+weights/PixeLLM-T2I-JiT-H/

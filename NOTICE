@@ -1,0 +1,51 @@
+PixeLLM includes or builds on the following third-party work.
+
+JiT (https://github.com/LTH14/JiT)
+  pixellm/jit_h.py (network and sampler) and pixellm/model_util.py are adapted from JiT; assets/jit_in256_stats.npz
+  is the JiT ImageNet 256x256 reference statistics file (fid_stats/jit_in256_stats.npz). The training code in
+  train/jit_h/ (training network, flow-matching loss, trainer) is adapted from JiT, and train/jit_h/init_from_official.py
+  starts from the official JiT-H/16 weights.
+  MIT License, Copyright (c) 2025 Tianhong Li
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+  permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+  Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+  WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+  COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+  OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+  JiT references SiT (https://github.com/willisma/SiT) and LightningDiT (https://github.com/hustvl/LightningDiT).
+
+Qwen3.5 (https://github.com/QwenLM)
+  PixeLLM-AR uses the Qwen3.5 model architecture (transformers `qwen3_5`) and the Qwen3.5 tokenizer, extended with
+  image-code tokens. Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+torch-fidelity (https://github.com/toshas/torch-fidelity; JiT version https://github.com/LTH14/torch-fidelity)
+  Used as a dependency for the Inception features and the FID. Apache License 2.0.
+
+ImageNet class names (assets/imagenet_class_names.json): the standard ILSVRC-2012 class descriptions.
+
+guided-diffusion (https://github.com/openai/guided-diffusion)
+  The ImageNet center crop of train/data/prepare_imagenet.py is that of guided_diffusion/image_datasets.py.
+  MIT License, Copyright (c) 2021 OpenAI.
+
+ms-swift (https://github.com/modelscope/ms-swift), Megatron-LM (https://github.com/NVIDIA/Megatron-LM)
+  Used as dependencies of the PixeLLM-AR training code (train/ar/), not included; see their licenses.
+
+vector-quantize-pytorch (https://github.com/lucidrains/vector-quantize-pytorch)
+  The EMA codebook of train/codebook/vq.py (k-means initialization, EMA update with Laplace smoothing, replacement
+  of rarely used entries) follows its EuclideanCodebook. MIT License, Copyright (c) 2020 Phil Wang.
+
+GenEval2 (https://github.com/facebookresearch/GenEval2)
+  scripts/geneval2_score.py imports the official evaluation.py and soft_tifa_analysis.py of a local clone of the
+  GenEval2 repository (commit a6e82d2), which scripts/run_geneval2.sh clones; the GenEval2 code and benchmark data are
+  not included. CC BY-NC 4.0, Copyright (c) 2024 Meta Platforms, Inc. and affiliates.
+
+Qwen3-VL-8B-Instruct (https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
+  The VQA judge loaded by the official GenEval2 evaluation; not included. Apache License 2.0.

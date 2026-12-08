@@ -1,0 +1,5 @@
+# training of PixeLLM-JiT-H (data preparation: see train/data/)
+torch==2.11.0
+numpy>=2.0
+safetensors>=0.4
+einops>=0.8
